@@ -1,0 +1,21 @@
+.text-animate {
+  display: inline-block;
+  min-width: 10px;
+  opacity: 0;
+  animation: bounceIn 1s 1s forwards;
+}
+
+.text-animate-hover {
+  cursor: default;
+  white-space: pre-wrap;
+
+  &:hover {
+    color: #82b9e8;
+  }
+}
+
+@for $i from 1 through 35 {
+  .text-animate._#{$i} {
+    animation-delay: $i * 0.1s;
+  }
+}
