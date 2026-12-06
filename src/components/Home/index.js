@@ -61,11 +61,11 @@ const Home = () => {
           <br />
           <AnimatedLetters
             letterClass="text-animate-hover"
-            strArray={Array.from('Software Engineer')}
+            strArray={Array.from('Computer Scientist')}
           />
         </h1>
 
-        <h2>Full stack developer | AI researcher</h2>
+        <h2>Software Engineer | Full stack developer | AI researcher</h2>
 
         <Link to="/contact" className="flat-button">
           Contact me
