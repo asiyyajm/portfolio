@@ -1,0 +1,50 @@
+.portfolio-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.portfolio-track {
+  height: 100%;
+  transition: transform 760ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.portfolio-panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.portfolio-panel__content {
+  position: absolute;
+  top: 50%;
+  left: 200px;
+  right: 24px;
+  transform: translateY(-50%);
+  font-size: 16px;
+
+  h1 {
+    margin: 0 0 16px;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: 53px;
+    font-weight: 400;
+  }
+
+  a {
+    color: #82b9e8;
+  }
+}
+
+.portfolio-panel > .container.home-page {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-track {
+    transition: none;
+  }
+}
