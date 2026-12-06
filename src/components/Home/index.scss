@@ -80,4 +80,34 @@
         color: #333;
     }
   }
+.container.home-page {
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+
+  .home-topography {
+    position: absolute;
+    inset: 0 0 0 150px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .text-zone,
+  .orbit-logo {
+    z-index: 1;
+  }
+}
+
+}
+
+.page > .container.home-page {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  min-height: 0;
+}
+
+.page > .container.home-page > .home-topography {
+  position: absolute;
+  inset: 0 0 0 150px;
 }
