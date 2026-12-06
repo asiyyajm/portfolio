@@ -1,21 +1,24 @@
 import './App.scss';
 import { Routes, Route } from 'react-router-dom';
-import Home from './components/Home';
 import Layout from './components/Layout';
-//import Loader from './components/Loader';
+import Home from './components/Home';
 
-function App() {
+function PlaceholderPage({ title }) {
   return (
-    <>
-      {/* <Loader /> */}
-
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-        </Route>
-      </Routes>
-    </>
+    <main style={{ marginLeft: '200px', paddingTop: '80px' }}>
+      <h1>{title}</h1>
+    </main>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<PlaceholderPage title="About" />} />
+        <Route path="contact" element={<PlaceholderPage title="Contact" />} />
+      </Route>
+    </Routes>
+  );
+}
