@@ -10,8 +10,8 @@ const pages = [
     content: <Home />,
   },
   {
-    path: '/about',
-    title: 'About',
+    path: '/projects',
+    title: 'Projects',
     content: (
       <div className="portfolio-placeholder">
         <h1></h1>
