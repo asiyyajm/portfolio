@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Home from '../Home';
 import Sidebar from '../Sidebar';
 import './index.scss';
+import Projects from '../Projects';
 
 const pages = [
   {
@@ -12,16 +13,12 @@ const pages = [
   {
     path: '/projects',
     title: 'Projects',
-    content: (
-      <div className="portfolio-placeholder">
-        <h1></h1>
-        <Link to="/contact"></Link>
-      </div>
-    ),
+    content: <Projects />,
   },
   {
     path: '/contact',
     title: 'Contact',
+    //content: <Contact />,
     content: (
       <div className="portfolio-placeholder">
         <h1></h1>
