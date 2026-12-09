@@ -1,8 +1,8 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, matchPath, useLocation } from 'react-router-dom';
 import Home from '../Home';
+import Projects, { ProjectDetail } from '../Projects';
 import Sidebar from '../Sidebar';
 import './index.scss';
-import Projects from '../Projects';
 
 const pages = [
   {
@@ -18,19 +18,14 @@ const pages = [
   {
     path: '/contact',
     title: 'Contact',
-    //content: <Contact />,
-    content: (
-      <div className="portfolio-placeholder">
-        <h1></h1>
-        <Link to="/"></Link>
-      </div>
-    ),
+    content: <div className="portfolio-placeholder" />,
   },
 ];
 
 export default function Layout() {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, '') || '/';
+  const projectMatch = matchPath('/projects/:slug', path);
   const activePage = pages.findIndex((page) => page.path === path);
 
   return (
@@ -40,7 +35,12 @@ export default function Layout() {
       <main className="portfolio-viewport">
         <span className="tags top-tags">&lt;body&gt;</span>
 
-        {activePage === -1 ? (
+        {projectMatch ? (
+          <ProjectDetail
+            key={projectMatch.params.slug}
+            slug={projectMatch.params.slug}
+          />
+        ) : activePage === -1 ? (
           <div className="portfolio-placeholder">
             <h1>Page not found</h1>
             <Link to="/">Back to Home</Link>
@@ -50,9 +50,9 @@ export default function Layout() {
             className="portfolio-track"
             style={{ transform: `translateY(-${activePage * 100}%)` }}
           >
-            {pages.map(({ path, title, content }, index) => (
+            {pages.map(({ path: pagePath, title, content }, index) => (
               <section
-                key={path}
+                key={pagePath}
                 className="page portfolio-panel"
                 aria-label={title}
                 inert={index !== activePage}
