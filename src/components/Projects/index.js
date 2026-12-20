@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import CardSwap, { Card } from './CardSwap';
 import './index.scss';
+import Dither from './Dither/Dither.jsx';
 
 const groups = [
   {
@@ -73,13 +74,19 @@ function ProjectStack({ group }) {
 
 export default function Projects() {
   return (
-    <div className="projects-screen">
-      <h1>Selected Projects</h1>
+    <div className="projects-screen projects-screen--overview">
+      <div className="projects-dither" aria-hidden="true">
+        <Dither />
+      </div>
 
-      <div className="project-columns">
-        {groups.map((group) => (
-          <ProjectStack key={group.slug} group={group} />
-        ))}
+      <div className="projects-content">
+        <h1>Selected Projects</h1>
+
+        <div className="project-columns">
+          {groups.map((group) => (
+            <ProjectStack key={group.slug} group={group} />
+          ))}
+        </div>
       </div>
     </div>
   );
