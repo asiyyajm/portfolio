@@ -61,7 +61,7 @@ const Home = () => {
           <br />
           <AnimatedLetters
             letterClass="text-animate-hover"
-            strArray={Array.from('Computer Science')}
+            strArray={Array.from('Computer Scientist')}
           />
         </h1>
 
